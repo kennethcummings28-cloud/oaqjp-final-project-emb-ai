@@ -1,3 +1,4 @@
+import json #Library for converting JSON text into a dictionary
 import requests # Library for sending HTTP requests
 
 def emotion_detector(text_to_analyze):
@@ -10,4 +11,19 @@ def emotion_detector(text_to_analyze):
     #Send the POST request to the API
     response = requests.post(url, json=myobj, headers=headers)
     #Return the text attribute of the response
-    return response.text 
+    formatted_response = json.loads(response.text)
+    emotions = formatted_response['emotionPredictions'] [0] ['emotion']
+    anger_score = emotions['anger']
+    disgust_score = emotions['disgust']
+    fear_score = emotions['fear']
+    joy_score = emotions['joy']
+    sadness_score = emotions['sadness']
+    dominant_emotion = max(emotions, key=emotions.get)
+    return {
+        'anger': anger_score,
+        'disgust': disgust_score,
+        'fear': fear_score,
+        'joy': joy_score,
+        'sadness': sadness_score,
+        'dominant_emotion': dominant_emotion
+    }
