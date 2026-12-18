@@ -1,0 +1,13 @@
+import requests # Library for sending HTTP requests
+
+def emotion_detector(text_to_analyze):
+    # URL of the Watson NLP Emotion Predict function
+    url = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
+    # Header that selects the emotion model
+    headers = {"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"}
+    #Input JSON with the text to analyze
+    myobj = {"raw_document": {"text": text_to_analyze}}
+    #Send the POST request to the API
+    response = requests.post(url, json=myobj, headers=headers)
+    #Return the text attribute of the response
+    return response.text 
